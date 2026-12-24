@@ -7,7 +7,7 @@ Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images an
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/kling-4.0) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
-## Price per second
+## Kling 4.0 API price per second
 
 <!-- prices:start table models=kling-4.0 -->
 | Model | `model` | 720p | 1080p | Length |
@@ -257,43 +257,56 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
-**What is Kling 4.0?**
+### What is Kling 4.0?
+
 Kling 4.0 is Kuaishou's video model. It turns text, a first frame, a first and a last frame, or up to 15 references into a clip of 4–30 seconds at up to 1080p, with sound on or off. On the loopling API, its model id is `kling-4.0`.
 
-**What does the Kling 4.0 API cost per second?**
+### What does the Kling 4.0 API cost per second?
+
 Pay as you go, Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.1208 a second at 720p and $0.1809 at 1080p<!-- prices:end -->, with sound or without. Each clip is billed per delivered second, rounded up to the cent once.
 
-**How much below Kling's own price is it?**
+### How much below Kling's own price is it?
+
 <!-- prices:start below model=kling-4.0 -->23%<!-- prices:end --> pay as you go. From $1,000 of top-ups in 30 days, <!-- prices:start below model=kling-4.0 tier=volume_5k -->26%<!-- prices:end -->; from $5,000, <!-- prices:start below model=kling-4.0 tier=volume_20k -->29%<!-- prices:end -->. Kling's own API price for Kling 4.0 is $0.157 a second at 720p and $0.235 at 1080p (read December 21, 2026).
 
-**What does a 5-second, 10-second or 30-second Kling 4.0 video cost?**
+### What does a 5-second, 10-second or 30-second Kling 4.0 video cost?
+
 A 5-second clip costs <!-- prices:start clip model=kling-4.0 seconds=5 -->$0.61 at 720p and $0.91 at 1080p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=kling-4.0 seconds=10 -->$1.21 at 720p and $1.81 at 1080p<!-- prices:end -->. A 30-second clip costs <!-- prices:start clip model=kling-4.0 seconds=30 -->$3.63 at 720p and $5.43 at 1080p<!-- prices:end -->. Pay as you go.
 
-**What does a reference video cost?**
+### What does a reference video cost?
+
 With one, the clip's seconds and the reference's all bill at the reference-video rate, <!-- prices:start line model=kling-4.0 rate=with_video -->$0.0723 a second at 720p and $0.1085 at 1080p<!-- prices:end -->, and the reference counts for at least the clip's length. A 10-second clip with a 10-second reference bills 20 seconds: <!-- prices:start cost model=kling-4.0 resolution=720p seconds=20 rate=with_video -->$1.45<!-- prices:end --> at 720p and <!-- prices:start cost model=kling-4.0 resolution=1080p seconds=20 rate=with_video -->$2.17<!-- prices:end --> at 1080p. Reference images add nothing.
 
-**What does $10 buy?**
+### What does $10 buy?
+
 About <!-- prices:start buys model=kling-4.0 usd=10 -->82 seconds at 720p or 55 at 1080p<!-- prices:end -->. $10 is the smallest top-up.
 
-**How do I get a Kling 4.0 API key?**
+### How do I get a Kling 4.0 API key?
+
 Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "kling-4.0"` to `POST /v1/video/generations`.
 
-**Kling 4.0 or Kling 4.5 on the API: what differs?**
+### Kling 4.0 or Kling 4.5 on the API: what differs?
+
 Kling 4.0 takes references, up to 10 images and 5 videos; Kling 4.5 takes text and frames only. Kling 4.0 runs 4–30 seconds with sound on or off; Kling 4.5 runs 3–45 seconds, always with sound. Kling 4.0 renders <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, Kling 4.5 <!-- prices:start sizes model=kling-4.5 -->480p and 1080p<!-- prices:end -->. Per second at 1080p, pay as you go: <!-- prices:start rate model=kling-4.0 resolution=1080p -->$0.1809<!-- prices:end --> on Kling 4.0 and <!-- prices:start rate model=kling-4.5 resolution=1080p -->$0.1516<!-- prices:end --> on Kling 4.5. Both are on the same key, with the same request: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api).
 
-**How long can a Kling 4.0 clip be, and at what resolution?**
+### How long can a Kling 4.0 clip be, and at what resolution?
+
 4 to 30 seconds, in whole seconds, in one request, at <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, 24 frames a second, in `21:9`, `16:9`, `1:1` or `9:16`, or `adaptive` with a first frame.
 
-**Can Kling 4.0 start from an image, or end on one?**
+### Can Kling 4.0 start from an image, or end on one?
+
 Both. Send `first_frame_url`, and `last_frame_url` beside it to set the ending, with a prompt. A frame adds nothing to the price.
 
-**Can I turn the sound off?**
+### Can I turn the sound off?
+
 Yes: `"generate_audio": false`. The price is the same.
 
-**Can I call Kling 4.0 from Python or ComfyUI?**
+### Can I call Kling 4.0 from Python or ComfyUI?
+
 Yes. From Python, send `POST /v1/video/generations` with `"model": "kling-4.0"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `kling-4.0` in their model dropdown and run on the same API key.
 
-**Can Kling 4.0 edit or extend a clip?**
+### Can Kling 4.0 edit or extend a clip?
+
 Not on this API: it makes new clips only. Seedance 2.6 does both, on the same key.
 
 ## What you don't pay for
@@ -315,13 +328,13 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 at 480p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 
 All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [Studio 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
