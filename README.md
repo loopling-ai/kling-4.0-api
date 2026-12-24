@@ -1,11 +1,11 @@
 # Kling 4.0 API
 
+Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.1208 a second at 720p and $0.1809 at 1080p<!-- prices:end -->, pay as you go, sound on or off at the same price. <!-- prices:start below model=kling-4.0 -->23%<!-- prices:end --> below official pay as you go, <!-- prices:start below model=kling-4.0 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days. Kling's own API price: $0.157 and $0.235 (read December 21, 2026).
+
 **Same model. Less per second.**
 Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images and videos it follows, in; an MP4 with sound out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/kling-4.0) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
-
-Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.1208 a second at 720p and $0.1809 at 1080p<!-- prices:end -->, pay as you go, sound on or off at the same price. That is <!-- prices:start below model=kling-4.0 -->23%<!-- prices:end --> below Kling's own API price of $0.157 and $0.235 (read December 21, 2026).
 
 ## Price per second
 
@@ -48,7 +48,7 @@ curl https://loopling.ai/v1/models
 | Length | 4–30 s, whole seconds (5 when you leave it out) |
 | Resolution | `720p` or `1080p` (`720p` when you leave it out) |
 | Frame | 24 fps |
-| Aspect ratio | `21:9`, `16:9`, `1:1`, `9:16` |
+| Aspect ratio | `21:9`, `16:9`, `1:1`, `9:16`, or `adaptive` with a first frame |
 | Starts from | Text, a first frame, a first and a last frame, or references |
 | References | Up to 15: 10 images and 5 videos. Frames or references, not both |
 | Reference clips | 3–30 s each, 30 s in all |
@@ -63,7 +63,7 @@ Each of these answers `400` before anything is charged, with a sentence that say
 - **No 480p and no 4K.** `720p` or `1080p`. Kling renders 4K; this API stops at 1080p.
 - **No reference audio.** Describe the sound in the prompt.
 - **No frames beside references.** Choose one, or send the frame as one of `reference_image_urls`.
-- **No 4:3 or 3:4.** Four ratios: `21:9`, `16:9`, `1:1` and `9:16`.
+- **No 4:3 or 3:4.** Four fixed ratios: `21:9`, `16:9`, `1:1` and `9:16`.
 - **No edit, no extend, no draft.** Kling 4.0 makes new clips only here. Seedance 2.6 edits and extends: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
 - **No clip without a prompt.** A frame or a reference alone is not enough.
 
@@ -144,7 +144,7 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-# 3. Download. The link is signed for 15 minutes.
+# 3. Download. The link is valid for 7 days.
 with open("boat.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
 ```
@@ -187,7 +187,7 @@ for (;;) {
   await new Promise((r) => setTimeout(r, 5000))
 }
 
-// 3. Download. The link is signed for 15 minutes.
+// 3. Download. The link is valid for 7 days.
 const file = await fetch(gen.video.url)
 await fs.promises.writeFile('boat.mp4', Buffer.from(await file.arrayBuffer()))
 ```
@@ -282,7 +282,7 @@ Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an 
 Kling 4.0 takes references, up to 10 images and 5 videos; Kling 4.5 takes text and frames only. Kling 4.0 runs 4–30 seconds with sound on or off; Kling 4.5 runs 3–45 seconds, always with sound. Kling 4.0 renders <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, Kling 4.5 <!-- prices:start sizes model=kling-4.5 -->480p and 1080p<!-- prices:end -->. Per second at 1080p, pay as you go: <!-- prices:start rate model=kling-4.0 resolution=1080p -->$0.1809<!-- prices:end --> on Kling 4.0 and <!-- prices:start rate model=kling-4.5 resolution=1080p -->$0.1516<!-- prices:end --> on Kling 4.5. Both are on the same key, with the same request: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api).
 
 **How long can a Kling 4.0 clip be, and at what resolution?**
-4 to 30 seconds, in whole seconds, in one request, at <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, 24 frames a second, in `21:9`, `16:9`, `1:1` or `9:16`.
+4 to 30 seconds, in whole seconds, in one request, at <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, 24 frames a second, in `21:9`, `16:9`, `1:1` or `9:16`, or `adaptive` with a first frame.
 
 **Can Kling 4.0 start from an image, or end on one?**
 Both. Send `first_frame_url`, and `last_frame_url` beside it to set the ending, with a prompt. A frame adds nothing to the price.
@@ -302,7 +302,7 @@ Not on this API: it makes new clips only. Seedance 2.6 does both, on the same ke
 - A deposit or a processing fee.
 - Credit that expires. Yours doesn't.
 
-Clips carry no watermark and are kept 7 days: download them.
+Clips carry no watermark and are kept until you delete them.
 
 ## Same key, other models
 
