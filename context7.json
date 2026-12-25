@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/loopling-ai/kling-4.0-api",
+  "public_key": "pk_t878KgILu3GRGvbZvLB59",
   "projectTitle": "Kling 4.0 API",
   "description": "Generate video with Kling 4.0 by REST API: 4 to 30 seconds at 720p or 1080p, from a prompt, a first and a last frame, or up to 15 reference images and videos, with sound on or off.",
   "excludeFolders": [
