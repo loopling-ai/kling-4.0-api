@@ -34,6 +34,8 @@ Kling 4.0, US dollars per second. Rates by what the account paid in top-ups in t
 
 The percentages are measured against Kling's own API price for Kling 4.0, read December 21, 2026 on [Kling's pricing page](https://kling.ai/document-api/pricing/base/video).
 
+What a video costs, from 5 seconds to a minute, with Kling 4.5 beside Kling 4.0: [Kling API pricing](https://loopling.ai/developers/guides/kling-api-pricing).
+
 The live list, no key needed:
 
 ```bash
