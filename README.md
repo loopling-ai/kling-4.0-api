@@ -1,6 +1,6 @@
 # Kling 4.0 API
 
-Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->, pay as you go, sound on or off at the same price. <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> below official, the same for every account. Kling's own API price: $0.157 and $0.235 (read December 21, 2026).
+Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->, sound on or off at the same price: <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> below the official price. Kling's own API price: $0.157 and $0.235 (read December 27, 2026).
 
 **Same model. Less per second.**
 Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images and videos it follows, in; an MP4 with sound out. One key, three calls.
@@ -9,12 +9,13 @@ Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images an
 
 ## Kling 4.0 API price per second
 
-<!-- prices:start table models=kling-4.0 -->
-| Model | `model` | 720p | 1080p | Length |
-| --- | --- | ---: | ---: | --- |
-| Kling 4.0 | `kling-4.0` | $0.0905 | $0.1355 | 4–30 s |
+<!-- prices:start official models=kling-4.0 -->
+| Model | Resolution | Official price | loopling | Below official |
+| --- | --- | ---: | ---: | ---: |
+| Kling 4.0 | 720p | $0.1570 | $0.0905 | 42% |
+| Kling 4.0 | 1080p | $0.2350 | $0.1355 | 42% |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices from the makers' own pages, read December 27, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=kling-4.0 -->$0.46 at 720p and $0.68 at 1080p<!-- prices:end -->. 30 seconds, in one clip: <!-- prices:start clip model=kling-4.0 seconds=30 -->$2.72 at 720p and $4.07 at 1080p<!-- prices:end -->.
@@ -22,16 +23,7 @@ A first frame, a last frame or a reference image adds nothing.
 
 **With a reference video**, every second bills at the lower reference-video rate, <!-- prices:start line model=kling-4.0 rate=with_video -->$0.0723 a second at 720p and $0.1085 at 1080p<!-- prices:end -->: the clip's seconds plus the reference's, the reference counted for at least the clip's length. So a 5-second clip with a 4-second reference bills 10 seconds: <!-- prices:start cost model=kling-4.0 resolution=720p seconds=10 rate=with_video -->$0.73<!-- prices:end --> at 720p.
 
-<!-- prices:start volume model=kling-4.0 -->
-| US dollars per second | 720p | 1080p |
-| --- | ---: | ---: |
-| Official price | $0.1570 | $0.2350 |
-| loopling | $0.0905 | $0.1355 |
-
-Kling 4.0: 42% below the official price, the same for every account. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
-<!-- prices:end -->
-
-The official price is Kling's own API price for Kling 4.0, read December 21, 2026 on [Kling's pricing page](https://kling.ai/document-api/pricing/base/video).
+The official price is Kling's own API price for Kling 4.0, on [Kling's pricing page](https://kling.ai/document-api/pricing/base/video).
 
 What a video costs, from 5 seconds to a minute, with Kling 4.5 beside Kling 4.0: [Kling API pricing](https://loopling.ai/developers/guides/kling-api-pricing).
 
@@ -277,15 +269,15 @@ Kling 4.0 is Kuaishou's video model. It turns text, a first frame, a first and a
 
 ### What does the Kling 4.0 API cost per second?
 
-Pay as you go, Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->, with sound or without. Each clip is billed per delivered second, rounded up to the cent once.
+Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->, with sound or without. Each clip is billed per delivered second, rounded up to the cent once.
 
 ### How much below Kling's own price is it?
 
-<!-- prices:start below model=kling-4.0 -->42%<!-- prices:end -->, for every account. Kling's own API price for Kling 4.0 is $0.157 a second at 720p and $0.235 at 1080p (read December 21, 2026).
+<!-- prices:start below model=kling-4.0 -->42%<!-- prices:end -->, at both sizes. Kling's own API price for Kling 4.0 is $0.157 a second at 720p and $0.235 at 1080p (read December 27, 2026).
 
 ### What does a 5-second, 10-second or 30-second Kling 4.0 video cost?
 
-A 5-second clip costs <!-- prices:start clip model=kling-4.0 seconds=5 -->$0.46 at 720p and $0.68 at 1080p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=kling-4.0 seconds=10 -->$0.91 at 720p and $1.36 at 1080p<!-- prices:end -->. A 30-second clip costs <!-- prices:start clip model=kling-4.0 seconds=30 -->$2.72 at 720p and $4.07 at 1080p<!-- prices:end -->. Pay as you go.
+A 5-second clip costs <!-- prices:start clip model=kling-4.0 seconds=5 -->$0.46 at 720p and $0.68 at 1080p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=kling-4.0 seconds=10 -->$0.91 at 720p and $1.36 at 1080p<!-- prices:end -->. A 30-second clip costs <!-- prices:start clip model=kling-4.0 seconds=30 -->$2.72 at 720p and $4.07 at 1080p<!-- prices:end -->.
 
 ### What does a reference video cost?
 
@@ -301,7 +293,7 @@ Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an 
 
 ### Kling 4.0 or Kling 4.5 on the API: what differs?
 
-Kling 4.0 takes references, up to 10 images and 5 videos; Kling 4.5 takes text and frames only. Kling 4.0 runs 4–30 seconds with sound on or off; Kling 4.5 runs 3–45 seconds, always with sound. Kling 4.0 renders <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, Kling 4.5 <!-- prices:start sizes model=kling-4.5 -->480p and 1080p<!-- prices:end -->. Per second at 1080p, pay as you go: <!-- prices:start rate model=kling-4.0 resolution=1080p -->$0.1355<!-- prices:end --> on Kling 4.0 and <!-- prices:start rate model=kling-4.5 resolution=1080p -->$0.1398<!-- prices:end --> on Kling 4.5. Both are on the same key, with the same request: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api).
+Kling 4.0 takes references, up to 10 images and 5 videos; Kling 4.5 takes text and frames only. Kling 4.0 runs 4–30 seconds with sound on or off; Kling 4.5 runs 3–45 seconds, always with sound. Kling 4.0 renders <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, Kling 4.5 <!-- prices:start sizes model=kling-4.5 -->480p and 1080p<!-- prices:end -->. Per second at 1080p: <!-- prices:start rate model=kling-4.0 resolution=1080p -->$0.1355<!-- prices:end --> on Kling 4.0 and <!-- prices:start rate model=kling-4.5 resolution=1080p -->$0.1398<!-- prices:end --> on Kling 4.5. Both are on the same key, with the same request: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api).
 
 ### How long can a Kling 4.0 clip be, and at what resolution?
 
