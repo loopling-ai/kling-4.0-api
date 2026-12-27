@@ -301,7 +301,7 @@ Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an 
 
 ### Kling 4.0 or Kling 4.5 on the API: what differs?
 
-Kling 4.0 takes references, up to 10 images and 5 videos; Kling 4.5 takes text and frames only. Kling 4.0 runs 4–30 seconds with sound on or off; Kling 4.5 runs 3–45 seconds, always with sound. Kling 4.0 renders <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, Kling 4.5 <!-- prices:start sizes model=kling-4.5 -->480p and 1080p<!-- prices:end -->. Per second at 1080p, pay as you go: <!-- prices:start rate model=kling-4.0 resolution=1080p -->$0.1355<!-- prices:end --> on Kling 4.0 and <!-- prices:start rate model=kling-4.5 resolution=1080p -->$0.1516<!-- prices:end --> on Kling 4.5. Both are on the same key, with the same request: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api).
+Kling 4.0 takes references, up to 10 images and 5 videos; Kling 4.5 takes text and frames only. Kling 4.0 runs 4–30 seconds with sound on or off; Kling 4.5 runs 3–45 seconds, always with sound. Kling 4.0 renders <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->, Kling 4.5 <!-- prices:start sizes model=kling-4.5 -->480p and 1080p<!-- prices:end -->. Per second at 1080p, pay as you go: <!-- prices:start rate model=kling-4.0 resolution=1080p -->$0.1355<!-- prices:end --> on Kling 4.0 and <!-- prices:start rate model=kling-4.5 resolution=1080p -->$0.1398<!-- prices:end --> on Kling 4.5. Both are on the same key, with the same request: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api).
 
 ### How long can a Kling 4.0 clip be, and at what resolution?
 
@@ -370,7 +370,7 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 at 480p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
-| Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
+| Kling 4.5 | `kling-4.5` | $0.0295 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
