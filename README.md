@@ -5,7 +5,7 @@ Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.1208 a second at 72
 **Same model. Less per second.**
 Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images and videos it follows, in; an MP4 with sound out. One key, three calls.
 
-[Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/kling-4.0) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
+[In Claude Code, Codex and Cursor](#kling-40-mcp-server-for-claude-code-codex-and-cursor) · [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/kling-4.0) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
 ## Kling 4.0 API price per second
 
@@ -72,6 +72,19 @@ Each of these answers `400` before anything is charged, with a sentence that say
 Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/models).
 
 ## Quickstart
+
+### Kling 4.0 MCP server for Claude Code, Codex and Cursor
+
+Add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own pictures. You need no API key, only one top-up, from $10.
+
+```bash
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
+codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+```
+
+Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video and image generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
+
+### Kling 4.0 from your own code
 
 You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
 
