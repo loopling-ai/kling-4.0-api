@@ -15,7 +15,7 @@ Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images an
 | Kling 4.0 | 720p | $0.1570 | $0.0905 | 42% |
 | Kling 4.0 | 1080p | $0.2350 | $0.1355 | 42% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026; the official prices from the makers' own pages, read December 27, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=kling-4.0 -->$0.46 at 720p and $0.68 at 1080p<!-- prices:end -->. 30 seconds, in one clip: <!-- prices:start clip model=kling-4.0 seconds=30 -->$2.72 at 720p and $4.07 at 1080p<!-- prices:end -->.
@@ -357,6 +357,7 @@ Clips carry no watermark and are kept until you delete them.
 <!-- prices:start siblings self=kling-4.0 -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
+| MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
@@ -371,7 +372,7 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
 <!-- prices:end -->
 
 ---
