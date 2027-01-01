@@ -1,6 +1,6 @@
 # Kling 4.0 API
 
-loopling sells the Kling 4.0 API pay as you go, with no subscription: <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->, sound on or off at the same price, <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> below the official price. Kling's own API price: $0.157 and $0.235 (read December 27, 2026).
+loopling sells the Kling 4.0 API pay as you go, with no subscription: <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 720p and $0.1355 at 1080p<!-- prices:end -->, sound on or off at the same price, <!-- prices:start below model=kling-4.0 -->42%<!-- prices:end --> below the official price. Kling's own API price: $0.157 and $0.235.
 
 **Same model. Less per second.**
 Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images and videos it follows, in; an MP4 with sound out. One key, three calls.
@@ -15,7 +15,7 @@ Kling 4.0 by REST API: a prompt, a first and a last frame, or up to 15 images an
 | Kling 4.0 | 720p | $0.1570 | $0.0905 | 42% |
 | Kling 4.0 | 1080p | $0.2350 | $0.1355 | 42% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027; the official prices from the makers' own pages.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=kling-4.0 -->$0.46 at 720p and $0.68 at 1080p<!-- prices:end -->. 30 seconds, in one clip: <!-- prices:start clip model=kling-4.0 seconds=30 -->$2.72 at 720p and $4.07 at 1080p<!-- prices:end -->.
@@ -68,9 +68,16 @@ Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/mod
 
 Add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own pictures. You need no API key, only one top-up, from $10.
 
+Claude Code: run this in a terminal, then type `/mcp` in Claude Code, pick loopling and sign in.
+
 ```bash
-claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
-codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp
+```
+
+Codex: run this in a terminal, then sign in on the page it opens.
+
+```bash
+codex mcp add loopling --url https://loopling.ai/mcp
 ```
 
 Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video and image generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
@@ -83,9 +90,10 @@ As pasted, each quickstart makes one 5-second clip at 720p: <!-- prices:start co
 
 ### curl
 
+It submits, prints the id, reads the status every 5 seconds, then saves the MP4. After a 429, a 5xx or a lost connection it reads again. It needs `curl` and `jq`. Stopped it early? The clip is still made: [read it by its id](https://loopling.ai/developers/docs/get-video-generation).
+
 ```bash
-# 1. Submit and keep the id (jq reads the JSON).
-R=$(curl -s https://loopling.ai/v1/video/generations \
+R=$(curl -sS https://loopling.ai/v1/video/generations \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -95,18 +103,19 @@ R=$(curl -s https://loopling.ai/v1/video/generations \
     "resolution": "720p",
     "duration": 5
   }')
-ID=$(echo "$R" | jq -r '.id // empty')
-[ -n "$ID" ] || echo "$R"
+ID=$(printf '%s' "$R" | jq -r '.id // empty')
+echo "${ID:-$R}"
 
-# 2. Poll every 5 seconds while it is queued or running.
 s=${ID:+queued}
 while [ "$s" = queued ] || [ "$s" = running ]; do
   sleep 5
-  s=$(curl -s https://loopling.ai/v1/video/generations/$ID \
-    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
+  R=$(curl -sS -w '%{http_code}' https://loopling.ai/v1/video/generations/$ID \
+    -H "Authorization: Bearer $LOOPLING_API_KEY")
+  case "$R" in *429|*5??) continue ;; esac
+  s=$(printf '%s' "${R%???}" | jq -r '.error.message // .status')
+  s=${s:-running}
 done
 
-# 3. Download the MP4, or say how it ended.
 [ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -o boat.mp4
@@ -138,10 +147,14 @@ res = requests.post(
 )
 res.raise_for_status()
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":
@@ -181,11 +194,16 @@ const res = await fetch(API, {
 })
 const generation = await res.json()
 if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
+console.log('Submitted', generation.id)
 
 // 2. Poll
 let gen
 for (;;) {
   const poll = await fetch(`${API}/${generation.id}`, { headers })
+  if (poll.status >= 429) { // on a 429 or a 5xx, read again
+    await new Promise((r) => setTimeout(r, 5000))
+    continue
+  }
   gen = await poll.json()
   if (!poll.ok) throw new Error(gen.error?.message ?? `HTTP ${poll.status}`)
   if (gen.status === 'succeeded') break
@@ -273,7 +291,7 @@ Kling 4.0 costs <!-- prices:start line model=kling-4.0 -->$0.0905 a second at 72
 
 ### How much below Kling's own price is it?
 
-<!-- prices:start below model=kling-4.0 -->42%<!-- prices:end -->, at both sizes. Kling's own API price for Kling 4.0 is $0.157 a second at 720p and $0.235 at 1080p (read December 27, 2026).
+<!-- prices:start below model=kling-4.0 -->42%<!-- prices:end -->, at both sizes. Kling's own API price for Kling 4.0 is $0.157 a second at 720p and $0.235 at 1080p.
 
 ### What does a 5-second, 10-second or 30-second Kling 4.0 video cost?
 
@@ -317,7 +335,7 @@ Not on this API: it makes new clips only. Seedance 2.6 does both, on the same ke
 
 ### Is Kling 4.0 on OpenRouter?
 
-It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "kling-4.0"`. [Step by step](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/openrouter-video-generation-alternative.md).
+No: [OpenRouter's list of video models](https://openrouter.ai/api/v1/videos/models) does not hold it. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "kling-4.0"`. [Step by step](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/openrouter-video-generation-alternative.md).
 
 ### Can I keep my Replicate or fal code with Kling 4.0?
 
@@ -372,7 +390,7 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 ---
